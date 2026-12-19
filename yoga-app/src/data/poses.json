@@ -89,32 +89,32 @@
         0
       ],
       "leftUpperLeg": [
-        -165,
-        0,
+        -163,
+        -15,
         8
       ],
-      "rightUpperLeg": [
-        -165,
-        0,
-        -8
-      ],
       "leftLowerLeg": [
-        155,
-        0,
-        0
-      ],
-      "rightLowerLeg": [
-        155,
+        152,
         0,
         0
       ],
       "leftFoot": [
-        110,
+        60,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -163,
+        15,
+        -8
+      ],
+      "rightLowerLeg": [
+        152,
         0,
         0
       ],
       "rightFoot": [
-        110,
+        60,
         0,
         0
       ],
@@ -153,7 +153,7 @@
     "hands": "flat",
     "bones": {
       "hips": [
-        90,
+        82,
         0,
         0
       ],
@@ -183,49 +183,59 @@
         0
       ],
       "leftUpperLeg": [
-        -90,
+        -82,
         0,
-        4
-      ],
-      "rightUpperLeg": [
-        -90,
-        0,
-        -4
+        3
       ],
       "leftLowerLeg": [
-        90,
-        0,
-        0
-      ],
-      "rightLowerLeg": [
-        90,
+        88,
         0,
         0
       ],
       "leftFoot": [
-        110,
+        60,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -82,
+        0,
+        -3
+      ],
+      "rightLowerLeg": [
+        88,
         0,
         0
       ],
       "rightFoot": [
-        110,
+        60,
         0,
         0
       ],
       "leftUpperArm": [
-        32,
-        -90,
+        40,
+        -88,
         0
       ],
-      "rightUpperArm": [
-        32,
-        90,
+      "leftLowerArm": [
+        0,
+        0,
         0
       ],
       "leftHand": [
         0,
         0,
         90
+      ],
+      "rightUpperArm": [
+        40,
+        88,
+        0
+      ],
+      "rightLowerArm": [
+        0,
+        0,
+        0
       ],
       "rightHand": [
         0,
@@ -262,14 +272,34 @@
           0
         ],
         "leftUpperArm": [
-          -40,
-          -90,
+          -32,
+          -88,
           0
         ],
         "rightUpperArm": [
-          -40,
-          90,
+          -32,
+          88,
           0
+        ],
+        "leftLowerArm": [
+          0,
+          0,
+          0
+        ],
+        "rightLowerArm": [
+          0,
+          0,
+          0
+        ],
+        "leftHand": [
+          0,
+          0,
+          90
+        ],
+        "rightHand": [
+          0,
+          0,
+          -90
         ]
       }
     }
@@ -321,7 +351,7 @@
         0
       ],
       "rightFoot": [
-        -23,
+        -48,
         0,
         0
       ],
@@ -336,7 +366,7 @@
         0
       ],
       "leftFoot": [
-        82,
+        57,
         0,
         0
       ],
@@ -410,7 +440,7 @@
         0
       ],
       "rightFoot": [
-        75,
+        50,
         0,
         0
       ],
@@ -425,7 +455,7 @@
         0
       ],
       "leftFoot": [
-        74,
+        49,
         0,
         0
       ],
@@ -613,7 +643,7 @@
         0
       ],
       "leftFoot": [
-        -8,
+        -33,
         0,
         0
       ],
@@ -628,7 +658,7 @@
         0
       ],
       "rightFoot": [
-        -8,
+        -33,
         0,
         0
       ],
@@ -693,7 +723,7 @@
         0
       ],
       "leftFoot": [
-        -161,
+        -186,
         0,
         0
       ],
@@ -708,7 +738,7 @@
         0
       ],
       "rightFoot": [
-        -161,
+        -186,
         0,
         0
       ],
@@ -807,7 +837,7 @@
         0
       ],
       "leftFoot": [
-        76,
+        51,
         0,
         0
       ],
@@ -822,7 +852,7 @@
         0
       ],
       "rightFoot": [
-        76,
+        51,
         0,
         0
       ],

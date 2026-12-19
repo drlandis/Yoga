@@ -38,6 +38,9 @@ const PARENT = {
   rightFoot: 'rightLowerLeg',
 };
 
+/** In the VRM rest pose the foot (ankle to toes) points forward and about 25 degrees down. */
+const REST_FOOT_DOWN = 25;
+
 const q = ([x, y, z]) =>
   new Quaternion().setFromEuler(new Euler(MathUtils.degToRad(x), MathUtils.degToRad(y), MathUtils.degToRad(z), 'XYZ'));
 const toEuler = (quat) => {
@@ -77,7 +80,7 @@ function solveLeg(bones, side, { thigh, shin, toes }) {
   if (toes) {
     const shinInv = worldRot(bones, `${side}LowerLeg`).invert();
     const f = v(toes).applyQuaternion(shinInv);
-    bones[`${side}Foot`] = [Math.round(MathUtils.radToDeg(Math.atan2(-f.y, f.z))), 0, 0];
+    bones[`${side}Foot`] = [Math.round(MathUtils.radToDeg(Math.atan2(-f.y, f.z)) - REST_FOOT_DOWN), 0, 0];
   }
 }
 
@@ -115,7 +118,38 @@ function solveArm(bones, side, { upper, fore, palm, fingers }) {
 const deg = (d) => [Math.sin(MathUtils.degToRad(d)), Math.cos(MathUtils.degToRad(d))];
 
 /** Each spec: torso rotations plus limb directions. Sided poses describe the right side. */
+const KNEELING_SHIN = [0, -0.03, -1]; // flat on the mat behind the knee
+const KNEELING_TOES = [0, -0.12, -1]; // tops of the feet on the mat, soles up
+
 const SPECS = {
+  'childs-pose': () => {
+    const b = { hips: [100, 0, 0], chest: [5, 0, 0], upperChest: [5, 0, 0] };
+    // Knees forward and a little apart, shins and feet flat behind, hips back toward the heels.
+    solveLeg(b, 'left', { thigh: [0.14, -0.42, 0.9], shin: KNEELING_SHIN, toes: KNEELING_TOES });
+    solveLeg(b, 'right', { thigh: [-0.14, -0.42, 0.9], shin: KNEELING_SHIN, toes: KNEELING_TOES });
+    b.leftUpperArm = [-12, -90, 85];
+    b.rightUpperArm = [-12, 90, -85];
+    return b;
+  },
+  'cat-cow': () => {
+    // Tabletop: knees under the hips, hands under the shoulders, arms straight.
+    // The torso tips up a little toward the head because arms are longer than thighs.
+    const tilt = TABLETOP_TILT;
+    const cow = { hips: [90 - tilt, 0, 0], spine: [-12, 0, 0], chest: [-12, 0, 0], upperChest: [-8, 0, 0], neck: [-12, 0, 0], head: [-15, 0, 0] };
+    solveLeg(cow, 'left', { thigh: [0.05, -1, 0], shin: KNEELING_SHIN, toes: KNEELING_TOES });
+    solveLeg(cow, 'right', { thigh: [-0.05, -1, 0], shin: KNEELING_SHIN, toes: KNEELING_TOES });
+    const arms = (b) => {
+      solveArm(b, 'left', { upper: [0.04, -1, 0], palm: [0, 0, -1], fingers: [0, 0, 1] });
+      solveArm(b, 'right', { upper: [-0.04, -1, 0], palm: [0, 0, -1], fingers: [0, 0, 1] });
+    };
+    arms(cow);
+    // Cat: the spine rounds up and the head drops; arms re-solved so the hands stay put.
+    const cat = { ...cow, spine: [15, 0, 0], chest: [15, 0, 0], upperChest: [10, 0, 0], neck: [15, 0, 0], head: [20, 0, 0] };
+    arms(cat);
+    const cycle = {};
+    for (const k of ['spine', 'chest', 'upperChest', 'neck', 'head', 'leftUpperArm', 'rightUpperArm', 'leftLowerArm', 'rightLowerArm', 'leftHand', 'rightHand']) cycle[k] = cat[k];
+    return { bones: cow, cycle };
+  },
   'low-lunge': () => {
     const b = { spine: [-5, 0, 0], chest: [-5, 0, 0], upperChest: [-3, 0, 0] };
     // Front (right) thigh a little above level, shin angled with the knee past the ankle.
@@ -165,12 +199,23 @@ const SPECS = {
   },
 };
 
-const solved = Object.fromEntries(Object.entries(SPECS).map(([id, fn]) => [id, fn()]));
+const TABLETOP_TILT = Number(process.env.TABLETOP_TILT ?? 8);
+const solved = Object.fromEntries(
+  Object.entries(SPECS).map(([id, fn]) => {
+    const r = fn();
+    return [id, r.bones ? r : { bones: r }];
+  }),
+);
 console.log(JSON.stringify(solved, null, 1));
 
 if (process.argv.includes('--write')) {
   const poses = JSON.parse(fs.readFileSync(posesPath, 'utf8'));
-  for (const pose of poses) if (solved[pose.id]) pose.bones = solved[pose.id];
+  for (const pose of poses) {
+    const r = solved[pose.id];
+    if (!r) continue;
+    pose.bones = r.bones;
+    if (r.cycle) pose.cycle = { ...pose.cycle, bones: r.cycle };
+  }
   fs.writeFileSync(posesPath, JSON.stringify(poses, null, 2) + '\n');
   console.log('wrote', posesPath);
 }
