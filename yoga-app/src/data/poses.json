@@ -1,0 +1,1006 @@
+[
+  {
+    "id": "mountain",
+    "name": "Mountain",
+    "sanskritName": "Tadasana",
+    "type": "asana",
+    "difficulty": 1,
+    "bodyAreas": [
+      "whole-body",
+      "spine"
+    ],
+    "cues": [
+      "Stand tall, feet hip width apart.",
+      "Let your arms hang long by your sides.",
+      "Soften your knees and lengthen through the crown of your head.",
+      "Breathe slowly through your nose."
+    ],
+    "defaultHoldSeconds": 20,
+    "sided": false,
+    "camera": "front",
+    "bones": {
+      "leftUpperArm": [
+        0,
+        0,
+        -72
+      ],
+      "rightUpperArm": [
+        0,
+        0,
+        72
+      ],
+      "leftLowerArm": [
+        0,
+        -8,
+        0
+      ],
+      "rightLowerArm": [
+        0,
+        8,
+        0
+      ],
+      "leftUpperLeg": [
+        0,
+        0,
+        2
+      ],
+      "rightUpperLeg": [
+        0,
+        0,
+        -2
+      ]
+    }
+  },
+  {
+    "id": "childs-pose",
+    "name": "Child's Pose",
+    "sanskritName": "Balasana",
+    "type": "asana",
+    "difficulty": 1,
+    "bodyAreas": [
+      "lower-back",
+      "hips",
+      "spine"
+    ],
+    "cues": [
+      "Sit your hips back toward your heels.",
+      "Walk your hands forward and rest your forehead down.",
+      "Let your lower back widen with each inhale.",
+      "Soften your shoulders away from your ears."
+    ],
+    "defaultHoldSeconds": 45,
+    "sided": false,
+    "camera": "side",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        100,
+        0,
+        0
+      ],
+      "chest": [
+        5,
+        0,
+        0
+      ],
+      "upperChest": [
+        5,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        -165,
+        0,
+        8
+      ],
+      "rightUpperLeg": [
+        -165,
+        0,
+        -8
+      ],
+      "leftLowerLeg": [
+        155,
+        0,
+        0
+      ],
+      "rightLowerLeg": [
+        155,
+        0,
+        0
+      ],
+      "leftFoot": [
+        110,
+        0,
+        0
+      ],
+      "rightFoot": [
+        110,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        -12,
+        -90,
+        85
+      ],
+      "rightUpperArm": [
+        -12,
+        90,
+        -85
+      ]
+    }
+  },
+  {
+    "id": "cat-cow",
+    "name": "Cat-Cow",
+    "sanskritName": "Marjaryasana-Bitilasana",
+    "type": "asana",
+    "difficulty": 1,
+    "bodyAreas": [
+      "spine",
+      "lower-back",
+      "core"
+    ],
+    "cues": [
+      "Come to hands and knees, wrists under shoulders.",
+      "Inhale, drop the belly and lift your gaze.",
+      "Exhale, round your spine and tuck your chin.",
+      "Move slowly, one breath for each shape."
+    ],
+    "defaultHoldSeconds": 48,
+    "sided": false,
+    "camera": "side",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        90,
+        0,
+        0
+      ],
+      "spine": [
+        -12,
+        0,
+        0
+      ],
+      "chest": [
+        -12,
+        0,
+        0
+      ],
+      "upperChest": [
+        -8,
+        0,
+        0
+      ],
+      "neck": [
+        -12,
+        0,
+        0
+      ],
+      "head": [
+        -15,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        -90,
+        0,
+        4
+      ],
+      "rightUpperLeg": [
+        -90,
+        0,
+        -4
+      ],
+      "leftLowerLeg": [
+        90,
+        0,
+        0
+      ],
+      "rightLowerLeg": [
+        90,
+        0,
+        0
+      ],
+      "leftFoot": [
+        110,
+        0,
+        0
+      ],
+      "rightFoot": [
+        110,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        32,
+        -90,
+        0
+      ],
+      "rightUpperArm": [
+        32,
+        90,
+        0
+      ],
+      "leftHand": [
+        0,
+        0,
+        90
+      ],
+      "rightHand": [
+        0,
+        0,
+        -90
+      ]
+    },
+    "cycle": {
+      "seconds": 8,
+      "bones": {
+        "spine": [
+          15,
+          0,
+          0
+        ],
+        "chest": [
+          15,
+          0,
+          0
+        ],
+        "upperChest": [
+          10,
+          0,
+          0
+        ],
+        "neck": [
+          15,
+          0,
+          0
+        ],
+        "head": [
+          20,
+          0,
+          0
+        ],
+        "leftUpperArm": [
+          -40,
+          -90,
+          0
+        ],
+        "rightUpperArm": [
+          -40,
+          90,
+          0
+        ]
+      }
+    }
+  },
+  {
+    "id": "low-lunge",
+    "name": "Low Lunge",
+    "sanskritName": "Anjaneyasana",
+    "type": "asana",
+    "difficulty": 2,
+    "bodyAreas": [
+      "psoas",
+      "hips",
+      "quads"
+    ],
+    "cues": [
+      "Step one foot forward and lower the back knee down.",
+      "Stack the front knee over the ankle.",
+      "Draw the tailbone down to feel the front of the back hip open.",
+      "Reach your arms up and lift through the chest."
+    ],
+    "defaultHoldSeconds": 40,
+    "sided": true,
+    "camera": "side",
+    "bones": {
+      "spine": [
+        -5,
+        0,
+        0
+      ],
+      "chest": [
+        -5,
+        0,
+        0
+      ],
+      "upperChest": [
+        -3,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -97,
+        2,
+        -3
+      ],
+      "rightLowerLeg": [
+        120,
+        0,
+        0
+      ],
+      "rightFoot": [
+        -23,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        21,
+        1,
+        3
+      ],
+      "leftLowerLeg": [
+        68,
+        0,
+        0
+      ],
+      "leftFoot": [
+        82,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        -170,
+        0,
+        -80
+      ],
+      "leftLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "rightUpperArm": [
+        -170,
+        0,
+        80
+      ],
+      "rightLowerArm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "pigeon",
+    "name": "Pigeon",
+    "sanskritName": "Eka Pada Rajakapotasana",
+    "type": "asana",
+    "difficulty": 2,
+    "bodyAreas": [
+      "hips",
+      "glutes",
+      "psoas"
+    ],
+    "cues": [
+      "Bring the front shin across your mat and extend the back leg long.",
+      "Keep your hips level and square to the front.",
+      "Walk your hands forward and fold as far as feels kind.",
+      "Breathe into the outer hip of the front leg."
+    ],
+    "defaultHoldSeconds": 60,
+    "sided": true,
+    "camera": "threeQuarter",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        8,
+        0,
+        0
+      ],
+      "spine": [
+        -4,
+        0,
+        0
+      ],
+      "chest": [
+        -4,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -156,
+        -65,
+        -73
+      ],
+      "rightLowerLeg": [
+        126,
+        0,
+        0
+      ],
+      "rightFoot": [
+        75,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        65,
+        12,
+        3
+      ],
+      "leftLowerLeg": [
+        16,
+        0,
+        0
+      ],
+      "leftFoot": [
+        74,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        0,
+        -45,
+        -71
+      ],
+      "leftLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "leftHand": [
+        0,
+        0,
+        71
+      ],
+      "rightUpperArm": [
+        0,
+        45,
+        71
+      ],
+      "rightLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "rightHand": [
+        0,
+        0,
+        -71
+      ]
+    }
+  },
+  {
+    "id": "supine-twist",
+    "name": "Supine Twist",
+    "sanskritName": "Supta Matsyendrasana",
+    "type": "asana",
+    "difficulty": 1,
+    "bodyAreas": [
+      "lower-back",
+      "spine",
+      "glutes"
+    ],
+    "cues": [
+      "Lie on your back and draw both knees in.",
+      "Let your knees fall to one side and open your arms wide.",
+      "Turn your gaze the other way if your neck allows.",
+      "Let gravity do the work. Each exhale lets you sink deeper."
+    ],
+    "defaultHoldSeconds": 45,
+    "sided": true,
+    "camera": "high",
+    "bones": {
+      "hips": [
+        -90,
+        -85,
+        0
+      ],
+      "spine": [
+        0,
+        55,
+        0
+      ],
+      "chest": [
+        0,
+        30,
+        0
+      ],
+      "neck": [
+        0,
+        20,
+        0
+      ],
+      "head": [
+        0,
+        25,
+        0
+      ],
+      "leftUpperLeg": [
+        -90,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -90,
+        0,
+        0
+      ],
+      "leftLowerLeg": [
+        90,
+        0,
+        0
+      ],
+      "rightLowerLeg": [
+        90,
+        0,
+        0
+      ],
+      "leftFoot": [
+        20,
+        0,
+        0
+      ],
+      "rightFoot": [
+        20,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        90,
+        0,
+        -10
+      ],
+      "rightUpperArm": [
+        90,
+        0,
+        10
+      ]
+    }
+  },
+  {
+    "id": "bridge",
+    "name": "Bridge",
+    "sanskritName": "Setu Bandha Sarvangasana",
+    "type": "asana",
+    "difficulty": 2,
+    "bodyAreas": [
+      "psoas",
+      "glutes",
+      "lower-back",
+      "chest"
+    ],
+    "cues": [
+      "Lie on your back with feet flat, hip width apart.",
+      "Press through your feet and lift your hips.",
+      "Lengthen your knees forward, over your toes.",
+      "Keep the back of your neck long and still."
+    ],
+    "defaultHoldSeconds": 30,
+    "sided": false,
+    "camera": "side",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        -140,
+        0,
+        0
+      ],
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "chest": [
+        6,
+        0,
+        0
+      ],
+      "upperChest": [
+        10,
+        0,
+        0
+      ],
+      "neck": [
+        22,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        45,
+        -1,
+        2
+      ],
+      "leftLowerLeg": [
+        103,
+        0,
+        0
+      ],
+      "leftFoot": [
+        -5,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        45,
+        1,
+        -2
+      ],
+      "rightLowerLeg": [
+        103,
+        0,
+        0
+      ],
+      "rightFoot": [
+        -5,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        124,
+        -82,
+        -11
+      ],
+      "leftLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "rightUpperArm": [
+        124,
+        82,
+        11
+      ],
+      "rightLowerArm": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "id": "downward-dog",
+    "name": "Downward Dog",
+    "sanskritName": "Adho Mukha Svanasana",
+    "type": "asana",
+    "difficulty": 2,
+    "bodyAreas": [
+      "hamstrings",
+      "calves",
+      "shoulders",
+      "spine"
+    ],
+    "cues": [
+      "Press your hands down and lift your hips up and back.",
+      "Bend the knees as much as you need to lengthen the spine.",
+      "Let your head hang between your arms.",
+      "Pedal the feet slowly if the calves feel tight."
+    ],
+    "defaultHoldSeconds": 30,
+    "sided": false,
+    "camera": "side",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        144,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        66,
+        -5,
+        178
+      ],
+      "leftLowerLeg": [
+        0,
+        0,
+        0
+      ],
+      "leftFoot": [
+        -161,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        66,
+        5,
+        -178
+      ],
+      "rightLowerLeg": [
+        0,
+        0,
+        0
+      ],
+      "rightFoot": [
+        -161,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        -87,
+        -84,
+        0
+      ],
+      "leftLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "leftHand": [
+        0,
+        0,
+        52
+      ],
+      "rightUpperArm": [
+        -87,
+        84,
+        0
+      ],
+      "rightLowerArm": [
+        0,
+        0,
+        0
+      ],
+      "rightHand": [
+        0,
+        0,
+        -52
+      ]
+    }
+  },
+  {
+    "id": "cobra",
+    "name": "Cobra",
+    "sanskritName": "Bhujangasana",
+    "type": "asana",
+    "difficulty": 1,
+    "bodyAreas": [
+      "spine",
+      "lower-back",
+      "chest"
+    ],
+    "cues": [
+      "Lie on your belly with hands under your shoulders.",
+      "Press the tops of the feet down and hug the elbows in.",
+      "Lift the chest only as high as feels easy in the lower back.",
+      "Draw the shoulders back and keep the neck long."
+    ],
+    "defaultHoldSeconds": 25,
+    "sided": false,
+    "camera": "side",
+    "hands": "flat",
+    "bones": {
+      "hips": [
+        90,
+        0,
+        0
+      ],
+      "spine": [
+        -9,
+        0,
+        0
+      ],
+      "chest": [
+        -11,
+        0,
+        0
+      ],
+      "upperChest": [
+        -10,
+        0,
+        0
+      ],
+      "neck": [
+        -8,
+        0,
+        0
+      ],
+      "head": [
+        -16,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        -11,
+        4,
+        2
+      ],
+      "leftLowerLeg": [
+        8,
+        0,
+        0
+      ],
+      "leftFoot": [
+        76,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -11,
+        -4,
+        -2
+      ],
+      "rightLowerLeg": [
+        8,
+        0,
+        0
+      ],
+      "rightFoot": [
+        76,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        22,
+        8,
+        -80
+      ],
+      "leftLowerArm": [
+        0,
+        -127,
+        0
+      ],
+      "leftHand": [
+        0,
+        0,
+        17
+      ],
+      "rightUpperArm": [
+        22,
+        -8,
+        80
+      ],
+      "rightLowerArm": [
+        0,
+        127,
+        0
+      ],
+      "rightHand": [
+        0,
+        0,
+        -17
+      ]
+    }
+  },
+  {
+    "id": "seated-forward-fold",
+    "name": "Seated Forward Fold",
+    "sanskritName": "Paschimottanasana",
+    "type": "asana",
+    "difficulty": 2,
+    "bodyAreas": [
+      "hamstrings",
+      "lower-back",
+      "spine"
+    ],
+    "cues": [
+      "Sit tall with your legs long in front of you.",
+      "Hinge forward from the hips, not the waist.",
+      "Hold your shins, ankles or feet, wherever you reach.",
+      "With each exhale, soften a little further."
+    ],
+    "defaultHoldSeconds": 45,
+    "sided": false,
+    "camera": "side",
+    "bones": {
+      "hips": [
+        55,
+        0,
+        0
+      ],
+      "spine": [
+        10,
+        0,
+        0
+      ],
+      "chest": [
+        10,
+        0,
+        0
+      ],
+      "upperChest": [
+        5,
+        0,
+        0
+      ],
+      "neck": [
+        10,
+        0,
+        0
+      ],
+      "head": [
+        5,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        -145,
+        0,
+        0
+      ],
+      "rightUpperLeg": [
+        -145,
+        0,
+        0
+      ],
+      "leftFoot": [
+        -5,
+        0,
+        0
+      ],
+      "rightFoot": [
+        -5,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        17,
+        -90,
+        90
+      ],
+      "rightUpperArm": [
+        17,
+        90,
+        -90
+      ]
+    }
+  },
+  {
+    "id": "savasana",
+    "name": "Savasana",
+    "sanskritName": "Savasana",
+    "type": "meditation",
+    "difficulty": 1,
+    "bodyAreas": [
+      "whole-body"
+    ],
+    "cues": [
+      "Lie on your back and let your feet fall open.",
+      "Rest your arms by your sides, palms facing up.",
+      "Let the floor hold the full weight of your body.",
+      "Stay here as long as you like."
+    ],
+    "defaultHoldSeconds": 120,
+    "sided": false,
+    "camera": "high",
+    "eyesClosed": true,
+    "bones": {
+      "hips": [
+        -90,
+        0,
+        0
+      ],
+      "leftUpperLeg": [
+        0,
+        25,
+        8
+      ],
+      "rightUpperLeg": [
+        0,
+        -25,
+        -8
+      ],
+      "leftFoot": [
+        15,
+        0,
+        0
+      ],
+      "rightFoot": [
+        15,
+        0,
+        0
+      ],
+      "leftUpperArm": [
+        0,
+        10,
+        -60
+      ],
+      "rightUpperArm": [
+        0,
+        -10,
+        60
+      ],
+      "leftLowerArm": [
+        -90,
+        0,
+        0
+      ],
+      "rightLowerArm": [
+        -90,
+        0,
+        0
+      ]
+    }
+  }
+]

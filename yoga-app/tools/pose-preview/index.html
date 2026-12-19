@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pose preview</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #f6f0e1; font-family: Georgia, serif; }
+      #ui { position: fixed; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; max-width: 60vw; }
+      #ui button { font: 13px Georgia, serif; padding: 4px 8px; border: 2px solid #6b4423; background: #fbf8ef; color: #13241a; border-radius: 2px; }
+      body.still #ui { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="ui"></div>
+    <script>
+      if (new URLSearchParams(location.search).get('still') === '1') document.body.classList.add('still');
+    </script>
+    <script type="module" src="./bundle.js"></script>
+  </body>
+</html>
