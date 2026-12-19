@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sample-a",
+    "name": "Sample A",
+    "gender": "female",
+    "modelKey": "placeholder-sample-a",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/"
+  },
+  {
+    "id": "seed-san",
+    "name": "Seed-san",
+    "gender": "neutral",
+    "modelKey": "placeholder-seed-san",
+    "credit": "Seed-san model by VirtualCast, Inc.",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/",
+    "hiddenMeshes": [
+      "robo_arm"
+    ]
+  }
+]

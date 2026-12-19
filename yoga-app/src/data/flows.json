@@ -1,0 +1,184 @@
+[
+  {
+    "id": "first-light",
+    "name": "First Light",
+    "description": "Three gentle shapes to wake the spine. A short practice for any morning.",
+    "focusAreas": [
+      "lower-back",
+      "spine"
+    ],
+    "steps": [
+      {
+        "id": "first-light-1",
+        "poseId": "childs-pose",
+        "holdSeconds": 30,
+        "breathCount": 6
+      },
+      {
+        "id": "first-light-2",
+        "poseId": "cat-cow",
+        "holdSeconds": 32,
+        "breathCount": 4
+      },
+      {
+        "id": "first-light-3",
+        "poseId": "downward-dog",
+        "holdSeconds": 30,
+        "breathCount": 6
+      }
+    ],
+    "source": "builtin",
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "psoas-release",
+    "name": "Psoas Release",
+    "description": "A slow sequence that opens the front of the hips and unwinds the lower back.",
+    "focusAreas": [
+      "psoas",
+      "hips",
+      "lower-back"
+    ],
+    "steps": [
+      {
+        "id": "psoas-release-1",
+        "poseId": "mountain",
+        "holdSeconds": 15
+      },
+      {
+        "id": "psoas-release-2",
+        "poseId": "childs-pose",
+        "holdSeconds": 40
+      },
+      {
+        "id": "psoas-release-3",
+        "poseId": "cat-cow",
+        "holdSeconds": 40,
+        "breathCount": 5
+      },
+      {
+        "id": "psoas-release-4",
+        "poseId": "low-lunge",
+        "holdSeconds": 40,
+        "side": "right"
+      },
+      {
+        "id": "psoas-release-5",
+        "poseId": "low-lunge",
+        "holdSeconds": 40,
+        "side": "left"
+      },
+      {
+        "id": "psoas-release-6",
+        "poseId": "downward-dog",
+        "holdSeconds": 30
+      },
+      {
+        "id": "psoas-release-7",
+        "poseId": "pigeon",
+        "holdSeconds": 60,
+        "side": "right"
+      },
+      {
+        "id": "psoas-release-8",
+        "poseId": "pigeon",
+        "holdSeconds": 60,
+        "side": "left"
+      },
+      {
+        "id": "psoas-release-9",
+        "poseId": "bridge",
+        "holdSeconds": 30
+      },
+      {
+        "id": "psoas-release-10",
+        "poseId": "cobra",
+        "holdSeconds": 25
+      },
+      {
+        "id": "psoas-release-11",
+        "poseId": "supine-twist",
+        "holdSeconds": 45,
+        "side": "right"
+      },
+      {
+        "id": "psoas-release-12",
+        "poseId": "supine-twist",
+        "holdSeconds": 45,
+        "side": "left"
+      },
+      {
+        "id": "psoas-release-13",
+        "poseId": "seated-forward-fold",
+        "holdSeconds": 45
+      },
+      {
+        "id": "psoas-release-14",
+        "poseId": "savasana",
+        "holdSeconds": 120
+      }
+    ],
+    "source": "builtin",
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "low-back-ease",
+    "name": "Low Back Ease",
+    "description": "Floor-based and kind. For days when the lower back feels tight or tired.",
+    "focusAreas": [
+      "lower-back",
+      "glutes",
+      "spine"
+    ],
+    "steps": [
+      {
+        "id": "low-back-ease-1",
+        "poseId": "childs-pose",
+        "holdSeconds": 45
+      },
+      {
+        "id": "low-back-ease-2",
+        "poseId": "cat-cow",
+        "holdSeconds": 48,
+        "breathCount": 6
+      },
+      {
+        "id": "low-back-ease-3",
+        "poseId": "cobra",
+        "holdSeconds": 20
+      },
+      {
+        "id": "low-back-ease-4",
+        "poseId": "childs-pose",
+        "holdSeconds": 30
+      },
+      {
+        "id": "low-back-ease-5",
+        "poseId": "supine-twist",
+        "holdSeconds": 40,
+        "side": "right"
+      },
+      {
+        "id": "low-back-ease-6",
+        "poseId": "supine-twist",
+        "holdSeconds": 40,
+        "side": "left"
+      },
+      {
+        "id": "low-back-ease-7",
+        "poseId": "bridge",
+        "holdSeconds": 25
+      },
+      {
+        "id": "low-back-ease-8",
+        "poseId": "savasana",
+        "holdSeconds": 90
+      }
+    ],
+    "source": "builtin",
+    "createdAt": "2026-12-19T00:00:00.000Z",
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

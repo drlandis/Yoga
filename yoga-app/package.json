@@ -1,11 +1,12 @@
 {
   "name": "yoga-app",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/cinzel": "^0.4.2",
     "@expo-google-fonts/eb-garamond": "^0.4.3",
     "@expo-google-fonts/josefin-sans": "^0.4.2",
+    "@expo/metro-runtime": "~58.0.19",
     "@pixiv/three-vrm": "^3.6.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-three/fiber": "^9.8.2",
@@ -21,10 +22,12 @@
     "expo-router": "~58.1.1",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-dom": "^19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
     "three": "^0.187.0"
   },
   "devDependencies": {
