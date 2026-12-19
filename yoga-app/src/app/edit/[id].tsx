@@ -16,16 +16,34 @@ function blankFlow(): Flow {
   return { id: newId(), name: 'My Flow', description: '', focusAreas: [], steps: [], source: 'user', createdAt: now, updatedAt: now };
 }
 
-/** Confirm on phones; plain confirm in the browser preview. */
-function confirm(title: string, message: string, onYes: () => void) {
-  if (Platform.OS === 'web') {
-    if (globalThis.confirm?.(`${title}\n${message}`)) onYes();
-    return;
-  }
-  Alert.alert(title, message, [
-    { text: 'Cancel', style: 'cancel' },
-    { text: title, style: 'destructive', onPress: onYes },
-  ]);
+/**
+ * Confirm a destructive action. Phones get a native dialog. The web build may run in a sandbox
+ * that blocks browser dialogs, so there the button asks for a second tap instead.
+ */
+function useConfirm() {
+  const [armed, setArmed] = useState<string | null>(null);
+  useEffect(() => {
+    if (!armed) return;
+    const t = setTimeout(() => setArmed(null), 4000);
+    return () => clearTimeout(t);
+  }, [armed]);
+  const ask = (title: string, message: string, onYes: () => void) => {
+    if (Platform.OS !== 'web') {
+      Alert.alert(title, message, [
+        { text: 'Cancel', style: 'cancel' },
+        { text: title, style: 'destructive', onPress: onYes },
+      ]);
+      return;
+    }
+    if (armed === title) {
+      setArmed(null);
+      onYes();
+    } else {
+      setArmed(title);
+    }
+  };
+  const label = (title: string, normal: string) => (armed === title ? `Tap again to ${title.toLowerCase()}` : normal);
+  return { ask, label };
 }
 
 export default function EditFlow() {
@@ -36,6 +54,7 @@ export default function EditFlow() {
   const [draft, setDraft] = useState<Flow>(() => (existing ? JSON.parse(JSON.stringify(existing)) as Flow : blankFlow()));
   const [picking, setPicking] = useState(false);
   const builtin = store.isBuiltin(draft.id);
+  const confirm = useConfirm();
 
   // Built-in flows load from storage after first render; follow them until the user edits.
   const [touched, setTouched] = useState(false);
@@ -176,12 +195,12 @@ export default function EditFlow() {
 
       {existing && builtin && store.isEdited(draft.id) && (
         <Button
-          label="Reset to default"
+          label={confirm.label('Reset', 'Reset to default')}
           icon="restart"
           variant="ghost"
           style={{ marginTop: space[3] }}
           onPress={() =>
-            confirm('Reset', 'Undo all your changes to this flow?', async () => {
+            confirm.ask('Reset', 'Undo all your changes to this flow?', async () => {
               await store.removeFlow(draft.id);
               router.back();
             })
@@ -190,12 +209,12 @@ export default function EditFlow() {
       )}
       {existing && !builtin && (
         <Button
-          label="Delete flow"
+          label={confirm.label('Delete', 'Delete flow')}
           icon="trash"
           variant="danger"
           style={{ marginTop: space[3] }}
           onPress={() =>
-            confirm('Delete', `Delete "${draft.name}"? This cannot be undone.`, async () => {
+            confirm.ask('Delete', `Delete "${draft.name}"? This cannot be undone.`, async () => {
               await store.removeFlow(draft.id);
               router.dismissTo('/');
             })

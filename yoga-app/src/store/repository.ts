@@ -27,9 +27,17 @@ const KEYS = {
   settings: 'yoga.settings.v1',
 };
 
+/** Copy in memory, used when device storage is unavailable (for example a sandboxed web page). */
+const memory = new Map<string, string>();
+
 async function readJson<T>(key: string, fallback: T): Promise<T> {
+  let raw: string | null | undefined = memory.get(key);
   try {
-    const raw = await AsyncStorage.getItem(key);
+    raw = (await AsyncStorage.getItem(key)) ?? raw;
+  } catch {
+    // Storage blocked: keep the in-memory copy.
+  }
+  try {
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -37,7 +45,13 @@ async function readJson<T>(key: string, fallback: T): Promise<T> {
 }
 
 async function writeJson(key: string, value: unknown): Promise<void> {
-  await AsyncStorage.setItem(key, JSON.stringify(value));
+  const raw = JSON.stringify(value);
+  memory.set(key, raw);
+  try {
+    await AsyncStorage.setItem(key, raw);
+  } catch {
+    // Storage blocked: the change lasts until the page is closed.
+  }
 }
 
 /** On-device storage. Saved flows are user flows plus edited copies of built-ins (same id). */

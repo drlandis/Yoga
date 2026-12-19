@@ -89,3 +89,4 @@ node tools/pose-solver/solve.mjs --write
 - 2026-12-19: Built-in flows are editable. Edits are saved on device as overrides keyed by flow id, with "reset to default".
 - 2026-12-19: Grove (green and gilt) chosen over Tide for the yoga app; day and night follow the system setting.
 - 2026-12-19: Built in the cloud workspace (no laptop connection was available) inside the `Yoga` repository, folder `yoga-app/`. The owner pulls it on the laptop to run Expo.
+- 2026-12-19: Web version for the phone while away from the laptop: a private claude.ai artifact built by `tools/web-artifact/build.mjs`. The host does not serve .vrm page files, so the two models are uploaded as artifact assets (glTF binary) and the bundle points at their asset URLs (`--model name=url`). Not a replacement for the Android app; the web build skips nothing in the app code.
