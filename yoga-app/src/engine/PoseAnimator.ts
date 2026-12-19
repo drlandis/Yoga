@@ -73,8 +73,10 @@ export class PoseAnimator {
   private grounded = false;
   /** Smoothed center of the body on the mat, for the camera to look at. */
   readonly focus = new Vector3(0, 0.9, 0);
-  /** Smoothed horizontal extent of the body, for the camera to frame. */
-  extent = 1.6;
+  /** Smoothed horizontal span of the body (meters), for the camera to frame. */
+  extent = 0.8;
+  /** Smoothed height of the body's top above the floor (meters). */
+  height = 1.6;
 
   private readonly tmpQ = new Quaternion();
   private readonly tmpQ2 = new Quaternion();
@@ -196,7 +198,7 @@ export class PoseAnimator {
     let maxX = -Infinity;
     let minZ = Infinity;
     let maxZ = -Infinity;
-    let sumY = 0;
+    let maxY = -Infinity;
     let count = 0;
 
     for (const [bone, radius] of Object.entries(CONTACT_RADII) as [VRMHumanBoneName, number][]) {
@@ -209,7 +211,7 @@ export class PoseAnimator {
       maxX = Math.max(maxX, this.tmpV.x);
       minZ = Math.min(minZ, this.tmpV.z);
       maxZ = Math.max(maxZ, this.tmpV.z);
-      sumY += this.tmpV.y;
+      maxY = Math.max(maxY, this.tmpV.y + r);
       count++;
     }
     if (!count) return;
@@ -231,13 +233,15 @@ export class PoseAnimator {
     }
     scene.position.copy(this.groundOffset);
 
-    const centerY = sumY / count - minY;
-    const span = Math.max(maxX - minX, maxZ - minZ, (centerY + 0.2) * 1.6);
+    // Joints sit inside the body; pad for hands, feet, hair and the head's crown.
+    const span = Math.max(maxX - minX, maxZ - minZ) + 0.4 * this.heightScale;
+    const top = maxY - minY + 0.12 * this.heightScale;
     const k = 1 - Math.exp(-dt * 3);
     this.focus.x += (0 - this.focus.x) * k;
     this.focus.z += (0 - this.focus.z) * k;
-    this.focus.y += (Math.max(0.25, centerY) - this.focus.y) * k;
+    this.focus.y += (Math.max(0.2, top * 0.45) - this.focus.y) * k;
     this.extent += (span - this.extent) * k;
+    this.height += (top - this.height) * k;
   }
 
   private captureCurrent(): QuaternionPose {

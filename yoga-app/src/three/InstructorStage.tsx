@@ -99,11 +99,11 @@ function Character({ vrm, pose, side }: { vrm: VRM; pose: Pose; side?: Side }) {
     animator.update(delta);
     const camera = state.camera as PerspectiveCamera;
     if (snapCamera.current) {
-      camera.position.copy(cameraGoal(pose.camera, animator.focus, animator.extent, camera.aspect, goal));
+      camera.position.copy(cameraGoal(pose.camera, animator, camera.aspect, goal));
       camera.lookAt(animator.focus);
       snapCamera.current = false;
     } else {
-      stepCamera(camera, pose.camera, animator.focus, animator.extent, delta, goal);
+      stepCamera(camera, pose.camera, animator, delta, goal);
     }
   });
 

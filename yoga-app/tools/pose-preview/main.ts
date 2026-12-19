@@ -66,8 +66,15 @@ loader.register((parser) => new VRMLoaderPlugin(parser));
 loader.load(`../../assets/models/${modelName}.vrm`, (gltf) => {
   const vrm = gltf.userData.vrm as VRM;
   VRMUtils.rotateVRM0(vrm);
+  const hide = new Set((params.get('hide') ?? '').split(',').filter(Boolean));
+  vrm.scene.traverse((o) => {
+    o.frustumCulled = false;
+    if (hide.has(o.name)) o.visible = false;
+  });
   scene.add(vrm.scene);
-  console.log('meshes', vrm.scene.children.map((c) => c.name).join(', '));
+  const names: string[] = [];
+  vrm.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) names.push(o.name + '<' + (o.parent?.name ?? '')); });
+  console.log('joints meshes ' + names.join(', '));
   animator = new PoseAnimator(vrm);
   const pose = poses.find((p) => p.id === params.get('pose')) ?? poses[0];
   choose(pose, (params.get('side') as Side) ?? 'right');
@@ -80,7 +87,7 @@ loader.load(`../../assets/models/${modelName}.vrm`, (gltf) => {
       if (n) dump[b] = n.getWorldPosition(new THREE.Vector3()).toArray().map((v) => v.toFixed(2)).join(' ');
     }
     console.log('joints ' + JSON.stringify(dump));
-    camera.position.copy(cameraGoal(preset, animator.focus, animator.extent, camera.aspect));
+    camera.position.copy(cameraGoal(preset, animator, camera.aspect));
     const dir = params.get('dir');
     if (dir) {
       const [x, y, z] = dir.split(',').map(Number);
@@ -99,7 +106,7 @@ function frame() {
   if (!animator || still) return;
   const dt = clock.getDelta();
   animator.update(dt);
-  cameraGoal(preset, animator.focus, animator.extent, camera.aspect, goal);
+  cameraGoal(preset, animator, camera.aspect, goal);
   camera.position.lerp(goal, 1 - Math.exp(-dt * 2.2));
   camera.lookAt(animator.focus);
   renderer.render(scene, camera);
