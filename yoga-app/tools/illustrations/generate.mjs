@@ -1,8 +1,12 @@
 /**
  * Generates the pose illustrations for an instructor with an image model.
  *
- *   node tools/illustrations/generate.mjs --instructor asha [--provider openai|google]
- *        [--pose cat-cow,bridge] [--reference] [--force] [--dry-run]
+ *   node tools/illustrations/generate.mjs --instructor asha [--provider google|openai]
+ *        [--pose cat-cow,bridge] [--reference] [--force] [--dry-run] [--keep-background]
+ *
+ * Google (Gemini) is the default: it held one character steadiest across a series of images.
+ * No image model follows written pose descriptions reliably, so every pose also gets a pose
+ * guide image drawn from the app's pose data (npm run illustrations:silhouettes).
  *
  * Steps for an instructor:
  * 1. Reference sheet (assets/illustrations/<set>/reference.png): the character from the front,
@@ -16,13 +20,17 @@
  * outfit in src/data/instructors.json, and each pose's view and description in poses.json.
  *
  * Keys come from the environment and are never printed:
- *   OpenAI:  OPENAI_API_KEY   (model: OPENAI_IMAGE_MODEL, default gpt-image-1)
  *   Google:  GEMINI_API_KEY   (model: GEMINI_IMAGE_MODEL, default gemini-2.5-flash-image)
+ *   OpenAI:  OPENAI_API_KEY   (model: OPENAI_IMAGE_MODEL, default gpt-image-1)
+ *
+ * Google returns images on a flat background; the script makes it transparent (flood fill from
+ * the edges, in a headless browser through Playwright) so the art suits day and night themes.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeIndex } from './write-index.mjs';
+import { clearBackground } from './background.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -34,7 +42,7 @@ const option = (name, fallback) => {
   return i >= 0 ? args[i + 1] : fallback;
 };
 
-const provider = option('provider', 'openai');
+const provider = option('provider', 'google');
 const dryRun = flag('dry-run');
 const instructors = JSON.parse(fs.readFileSync(path.join(root, 'src/data/instructors.json'), 'utf8'));
 const instructor = instructors.find((i) => i.id === option('instructor'));
@@ -123,6 +131,7 @@ const openai = {
 
 const google = {
   ext: 'png',
+  opaque: true,
   async call(prompt, images, aspectRatio) {
     const key = requireKey('GEMINI_API_KEY');
     const model = process.env.GEMINI_IMAGE_MODEL ?? 'gemini-2.5-flash-image';
@@ -179,8 +188,11 @@ for (const id of poseIds) {
   console.log(`\n# ${id}\n${prompt}`);
   if (dryRun) continue;
   try {
+    if (!fs.existsSync(guide)) console.warn(`${id}: no pose guide (run npm run illustrations:silhouettes); the pose may drift`);
     const inputs = [referenceFile, ...(fs.existsSync(guide) ? [guide] : [])];
-    fs.writeFileSync(outFile, await api.edit(prompt, inputs));
+    let image = await api.edit(prompt, inputs);
+    if (api.opaque && !flag('keep-background')) image = await clearBackground(image);
+    fs.writeFileSync(outFile, image);
     console.log(`wrote ${path.relative(root, outFile)}`);
   } catch (e) {
     console.error(`${id} failed: ${e.message}`);

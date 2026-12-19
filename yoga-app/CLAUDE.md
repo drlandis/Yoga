@@ -17,7 +17,7 @@ Read `AGENTS.md` too: it holds Expo's own guidance for this Expo Software Develo
 ### Phase 1 (now): local app, runs in Expo Go
 - Expo + React Native + TypeScript, Android first. Test on the phone with Expo Go; build an Android Package Kit (APK) with Expo Application Services (EAS) later.
 - Illustrated instructors (Bend-style): one image per pose per instructor, a slow breathing swell, crossfades between poses. Left-side poses mirror the right-side image.
-- Instructors: Asha (female: black yoga pants, black sports bra) and Theo (male: black shorts only), each a consistent character across every pose. Final art comes from the image pipeline in `tools/illustrations/` (OpenAI or Google image API, owner's key). Until then the app shows clean placeholder silhouettes drawn from the pose data.
+- Instructors: Asha (female: black yoga pants, black sports bra) and Theo (male: black shorts only), each a consistent character across every pose. Final art comes from the image pipeline in `tools/illustrations/` (Google Gemini by default, OpenAI as an option; owner's key). Until then the app shows clean placeholder silhouettes drawn from the pose data.
 - Poses are data: per-bone rotations in JavaScript Object Notation (JSON). They now drive the placeholder silhouettes and the pose guides sent to the image model. The earlier live 3D stage (three.js, three-vrm, react-three-fiber) stays in `src/three/` and `src/engine/`, unused by the app.
 - 11 poses aimed at the lower back, psoas and hips: mountain (neutral start), child's pose, cat-cow, low lunge, pigeon, supine twist, bridge, downward dog, cobra, seated forward fold, savasana.
 - Flow player: the illustrated instructor for each pose, big hold timer, cue text, previous, pause and next.
@@ -71,7 +71,7 @@ npm run typecheck
 npm run pose-preview      # browser pose preview at http://localhost:8123/tools/pose-preview/
 node tools/pose-solver/solve.mjs --write
 npm run illustrations:silhouettes   # placeholder art and pose guides from the pose data
-npm run illustrations:generate -- --instructor asha   # needs OPENAI_API_KEY or GEMINI_API_KEY
+npm run illustrations:generate -- --instructor asha   # needs GEMINI_API_KEY (or OPENAI_API_KEY with --provider openai)
 ```
 
 ## Design (Grove & Tide)
@@ -101,4 +101,4 @@ npm run illustrations:generate -- --instructor asha   # needs OPENAI_API_KEY or 
 - 2026-12-19: The pose solver accounts for the VRM rest foot pointing about 25 degrees down; it had tipped every solved foot up. Child's pose and cat-cow (both phases) are now solved too, with shins and the tops of the feet flat on the mat. Tabletop tips the torso up 8 degrees because these models' arms are longer than their thighs.
 - 2026-12-19: Pivot from live 3D to illustrated instructors. The owner found the 3D rendering ugly and the motion unconvincing; hand-authored joint angles on free sample models will not reach a polished look. Chosen: one illustration per pose per instructor (Bend-style) with breathing motion and crossfades. Pre-rendered motion-capture video stays an option for later. The 3D code is kept in the tree, unused.
 - 2026-12-19: Instructors are Asha (female) and Theo (male). Outfits per the owner: all black; Asha in yoga pants and a sports bra, Theo in shorts only. Character looks live in `tools/illustrations/prompts/` and can be changed before generating.
-- 2026-12-19: Image pipeline supports OpenAI (default, transparent backgrounds) and Google Gemini image models, keys from environment variables only. Each pose prompt sends the character reference sheet plus a pose guide silhouette drawn from the existing pose data.
+- 2026-12-19: Image pipeline supports Google Gemini (default; best character consistency across a series in a May 2026 comparison, background removed by the script) and OpenAI image models, keys from environment variables only. Each pose prompt sends the character reference sheet plus a pose guide silhouette drawn from the existing pose data.
