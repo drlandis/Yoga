@@ -12,7 +12,7 @@ import type { Flow, Pose } from '../../data/types';
 import { initialPlayerState, playerReducer } from '../../player/playerReducer';
 import { newId } from '../../store/repository';
 import { useAppStore } from '../../store/AppStore';
-import { InstructorStage } from '../../three/InstructorStage';
+import { PoseIllustration } from '../../components/PoseIllustration';
 import { useTheme } from '../../theme/ThemeProvider';
 import { radius, space } from '../../theme/tokens';
 
@@ -107,7 +107,7 @@ function Player({ flow }: { flow: Flow }) {
         <View style={{ width: 44 }} />
       </View>
 
-      <InstructorStage instructor={instructor} pose={stagePose} side={step.side} style={styles.stage} />
+      <PoseIllustration instructor={instructor} pose={stagePose} side={step.side} style={styles.stage} />
 
       <View style={[styles.track, { backgroundColor: colors.surfaceSunken }]}>
         <View style={{ width: `${Math.round(progress * 1000) / 10}%`, height: '100%', backgroundColor: colors.primary }} />

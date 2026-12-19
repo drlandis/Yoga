@@ -1,6 +1,6 @@
 # Yoga App (working title)
 
-A personal animated yoga app for Android. A three-dimensional (3D) instructor demonstrates each pose, with a big hold timer and on-screen cues. Built with Expo (a React Native framework) in TypeScript.
+A personal yoga app for Android. An illustrated instructor shows each pose, with gentle motion, a big hold timer and on-screen cues. Built with Expo (a React Native framework) in TypeScript.
 
 Read `AGENTS.md` too: it holds Expo's own guidance for this Expo Software Development Kit (SDK) version.
 
@@ -16,11 +16,11 @@ Read `AGENTS.md` too: it holds Expo's own guidance for this Expo Software Develo
 
 ### Phase 1 (now): local app, runs in Expo Go
 - Expo + React Native + TypeScript, Android first. Test on the phone with Expo Go; build an Android Package Kit (APK) with Expo Application Services (EAS) later.
-- 3D: three.js + three-vrm via react-three-fiber (`@react-three/fiber/native`) on expo-gl, rendering a VRM character (VRM is the open 3D avatar format used by VRoid Studio).
-- Placeholder instructors: two free sample VRM models (see `CREDITS.md`). The owner will replace them with their own VRoid Studio instructors (at least one male and one female, selectable).
-- Poses are data: per-bone rotations in JavaScript Object Notation (JSON), interpolated smoothly pose to pose.
+- Illustrated instructors (Bend-style): one image per pose per instructor, a slow breathing swell, crossfades between poses. Left-side poses mirror the right-side image.
+- Instructors: Asha (female: black yoga pants, black sports bra) and Theo (male: black shorts only), each a consistent character across every pose. Final art comes from the image pipeline in `tools/illustrations/` (OpenAI or Google image API, owner's key). Until then the app shows clean placeholder silhouettes drawn from the pose data.
+- Poses are data: per-bone rotations in JavaScript Object Notation (JSON). They now drive the placeholder silhouettes and the pose guides sent to the image model. The earlier live 3D stage (three.js, three-vrm, react-three-fiber) stays in `src/three/` and `src/engine/`, unused by the app.
 - 11 poses aimed at the lower back, psoas and hips: mountain (neutral start), child's pose, cat-cow, low lunge, pigeon, supine twist, bridge, downward dog, cobra, seated forward fold, savasana.
-- Flow player: the instructor animates each pose, big hold timer, cue text, previous, pause and next.
+- Flow player: the illustrated instructor for each pose, big hold timer, cue text, previous, pause and next.
 - Flow editor: add, remove and reorder poses, change hold times and breath counts in any flow, including built-ins (with reset to default).
 - Data is local JSON plus on-device storage (AsyncStorage). The model is shaped to port to Supabase.
 
@@ -42,12 +42,16 @@ src/
     boneMath.ts     Euler to quaternion, left/right mirroring, easing
     PoseAnimator.ts Drives a VRM: blends poses, in-pose cycles (cat-cow), breathing, blinking, auto-grounding
     camera.ts       Camera presets per pose (front, threeQuarter, side, high)
-  three/          React Three Fiber scene and VRM loading for React Native
+  components/PoseIllustration.tsx  The player's stage: illustration, breathing, crossfade, mirroring
+  data/illustrations.ts            Generated index of pose images (tools/illustrations/write-index.mjs)
+  three/          Legacy live 3D stage (React Three Fiber, VRM), kept but not used
   store/          Repository layer (local now, Supabase later) and React hooks
   player/         Flow player state machine (pure reducer)
 tools/
   pose-preview/   Renders poses in a desktop browser with the same PoseAnimator (npm run pose-preview)
   pose-solver/    Authoring aid: describe limb directions, get bone rotations (node tools/pose-solver/solve.mjs)
+  illustrations/  Silhouettes, prompts and the image generation script (see its README.md)
+  web-artifact/   Builds the web version as a private claude.ai page for the phone
 docs/             Data model and Supabase mapping
 ```
 
@@ -66,6 +70,8 @@ npx expo start            # then scan the QR code with Expo Go on the phone
 npm run typecheck
 npm run pose-preview      # browser pose preview at http://localhost:8123/tools/pose-preview/
 node tools/pose-solver/solve.mjs --write
+npm run illustrations:silhouettes   # placeholder art and pose guides from the pose data
+npm run illustrations:generate -- --instructor asha   # needs OPENAI_API_KEY or GEMINI_API_KEY
 ```
 
 ## Design (Grove & Tide)
@@ -75,6 +81,7 @@ node tools/pose-solver/solve.mjs --write
 - One `spark` (copper) element per screen: the main call to action.
 - Fonts: Cinzel for titles only, EB Garamond for reading, Josefin Sans uppercase for eyebrows, labels and buttons.
 - Square plates, 2px radius on buttons and inputs, arch tops for the instructor stage. No emoji.
+- Illustrations: flat editorial style, solid black outfits, transparent background so the stage color shows through in day and night.
 
 ## Decisions
 
@@ -92,3 +99,6 @@ node tools/pose-solver/solve.mjs --write
 - 2026-12-19: Web version for the phone while away from the laptop: a private claude.ai artifact built by `tools/web-artifact/build.mjs`. The host does not serve .vrm page files, so the two models are uploaded as artifact assets (glTF binary) and the bundle points at their asset URLs (`--model name=url`). Not a replacement for the Android app; the web build skips nothing in the app code.
 - 2026-12-19: Pose changes that turn the whole body more than 115 degrees at the hips (face down to face up, upright to lying) fade the stage out and back in instead of blending every bone, which passed through contorted shapes. Hair and clothing physics reset when a pose is placed at once.
 - 2026-12-19: The pose solver accounts for the VRM rest foot pointing about 25 degrees down; it had tipped every solved foot up. Child's pose and cat-cow (both phases) are now solved too, with shins and the tops of the feet flat on the mat. Tabletop tips the torso up 8 degrees because these models' arms are longer than their thighs.
+- 2026-12-19: Pivot from live 3D to illustrated instructors. The owner found the 3D rendering ugly and the motion unconvincing; hand-authored joint angles on free sample models will not reach a polished look. Chosen: one illustration per pose per instructor (Bend-style) with breathing motion and crossfades. Pre-rendered motion-capture video stays an option for later. The 3D code is kept in the tree, unused.
+- 2026-12-19: Instructors are Asha (female) and Theo (male). Outfits per the owner: all black; Asha in yoga pants and a sports bra, Theo in shorts only. Character looks live in `tools/illustrations/prompts/` and can be changed before generating.
+- 2026-12-19: Image pipeline supports OpenAI (default, transparent backgrounds) and Google Gemini image models, keys from environment variables only. Each pose prompt sends the character reference sheet plus a pose guide silhouette drawn from the existing pose data.

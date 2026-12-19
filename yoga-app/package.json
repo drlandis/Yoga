@@ -44,7 +44,10 @@
     "pose-preview:build": "esbuild tools/pose-preview/main.ts --bundle --format=esm --outfile=tools/pose-preview/bundle.js --log-level=warning",
     "pose-preview": "npm run pose-preview:build && echo Open http://localhost:8123/tools/pose-preview/ && python3 -m http.server 8123",
     "typecheck": "tsc --noEmit",
-    "web-artifact": "node tools/web-artifact/build.mjs"
+    "web-artifact": "node tools/web-artifact/build.mjs",
+    "illustrations:silhouettes": "node tools/illustrations/silhouettes.mjs",
+    "illustrations:generate": "node tools/illustrations/generate.mjs",
+    "illustrations:index": "node tools/illustrations/write-index.mjs"
   },
   "private": true
 }

@@ -5,6 +5,7 @@
  *   npm run pose-preview          then open http://localhost:8123/tools/pose-preview/
  *
  * Query parameters: ?pose=<poseId>&side=left&model=placeholder-sample-a&cam=side&still=1
+ * bare=1 renders the body alone on a transparent background (used for illustration silhouettes).
  */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -18,14 +19,16 @@ const poses = posesJson as Pose[];
 const params = new URLSearchParams(location.search);
 const modelName = params.get('model') ?? 'placeholder-sample-a';
 const still = params.get('still') === '1';
+const bare = params.get('bare') === '1';
 
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: bare });
+if (bare) renderer.setClearColor(0x000000, 0);
 renderer.setPixelRatio(1);
 renderer.setSize(innerWidth, innerHeight);
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#f6f0e1');
+if (!bare) scene.background = new THREE.Color('#f6f0e1');
 const camera = new THREE.PerspectiveCamera(CAMERA_FOV, innerWidth / innerHeight, 0.05, 50);
 scene.add(new THREE.AmbientLight('#ffffff', 1.2));
 const sun = new THREE.DirectionalLight('#fff6e6', 2.2);
@@ -38,10 +41,10 @@ const mat = new THREE.Mesh(
 );
 mat.rotation.x = -Math.PI / 2;
 mat.position.y = 0.002;
-scene.add(mat);
+if (!bare) scene.add(mat);
 const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: '#ebe1c8' }));
 floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
+if (!bare) scene.add(floor);
 
 const ui = document.getElementById('ui')!;
 let animator: PoseAnimator | null = null;

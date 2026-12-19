@@ -1,20 +1,32 @@
 [
   {
-    "id": "sample-a",
-    "name": "Sample A",
+    "id": "asha",
+    "name": "Asha",
     "gender": "female",
-    "modelKey": "placeholder-sample-a",
+    "illustrationSet": "asha",
+    "outfit": "Black high-waisted yoga pants and a black sports bra.",
+    "silhouetteGuide": {
+      "model": "placeholder-sample-a"
+    },
+    "credit": "Placeholder sketches traced from the VRM1_Constraint_Twist_Sample model by pixiv Inc.",
     "licenseUrl": "https://vrm.dev/licenses/1.0/"
   },
   {
-    "id": "seed-san",
-    "name": "Seed-san",
-    "gender": "neutral",
-    "modelKey": "placeholder-seed-san",
-    "credit": "Seed-san model by VirtualCast, Inc.",
-    "licenseUrl": "https://vrm.dev/licenses/1.0/",
-    "hiddenMeshes": [
-      "robo_arm"
-    ]
+    "id": "theo",
+    "name": "Theo",
+    "gender": "male",
+    "illustrationSet": "theo",
+    "outfit": "Black athletic shorts only, bare chest.",
+    "silhouetteGuide": {
+      "model": "placeholder-seed-san",
+      "hide": [
+        "robo_arm",
+        "hair_tail",
+        "wear_10",
+        "wear_11"
+      ]
+    },
+    "credit": "Placeholder sketches traced from the Seed-san model by VirtualCast, Inc.",
+    "licenseUrl": "https://vrm.dev/licenses/1.0/"
   }
 ]

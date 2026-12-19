@@ -23,6 +23,7 @@ async function readModelBytes(moduleId: number): Promise<ArrayBuffer> {
 }
 
 async function load(instructor: Instructor): Promise<VRM> {
+  if (!instructor.modelKey) throw new Error(`${instructor.name} has no 3D model`);
   const moduleId = MODEL_ASSETS[instructor.modelKey];
   if (moduleId === undefined) throw new Error(`No bundled model for "${instructor.modelKey}"`);
 

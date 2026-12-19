@@ -53,7 +53,7 @@ export default function Home() {
                 {inst.name}
               </Text>
               <Text variant="caption" tone="muted">
-                {active ? 'Selected' : 'Placeholder'}
+                {active ? 'Selected' : inst.gender === 'female' ? 'Female' : inst.gender === 'male' ? 'Male' : 'Instructor'}
               </Text>
             </Pressable>
           );

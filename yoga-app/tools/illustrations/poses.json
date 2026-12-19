@@ -1,0 +1,47 @@
+{
+  "_about": "One entry per pose: the view the illustration is drawn from (also used for the placeholder silhouettes) and an anatomical description for the image prompt. Sided poses describe the right side; the app mirrors the image for the left side. View is a direction from the body toward the viewer: +x is the instructor's left, +y up, +z the way they face when standing.",
+  "mountain": {
+    "view": [0.25, 0.05, 1],
+    "description": "Mountain pose (Tadasana), seen from the front, slightly to one side. Standing tall, feet hip width apart and parallel, weight even. Knees soft, not locked. Pelvis neutral, ribs soft, shoulders relaxed down, arms hanging long by the sides with palms facing the thighs. Crown of the head lifting, chin level, gaze forward."
+  },
+  "childs-pose": {
+    "view": [1, 0.08, 0],
+    "description": "Child's pose (Balasana), seen in profile. Kneeling with knees about hip width apart, big toes close together, tops of the feet flat on the mat with soles facing up. Hips sink back toward the heels. The torso folds forward between the thighs, forehead resting on the mat. Arms extended forward along the mat past the head, palms down, elbows soft. Long, rounded back, shoulders relaxed."
+  },
+  "cat-cow": {
+    "view": [1, 0.08, 0],
+    "description": "Cat-cow (Marjaryasana-Bitilasana), shown in the neutral tabletop between the two, seen in profile. On hands and knees: wrists directly under the shoulders with arms straight and fingers spread forward, knees directly under the hips, shins and tops of the feet flat on the mat behind the knees with soles facing up. Spine long and level, a gentle dip of the belly toward the mat (cow), chest lifting slightly, gaze forward and down."
+  },
+  "low-lunge": {
+    "view": [1, 0.08, 0],
+    "description": "Low lunge (Anjaneyasana), right leg forward, seen in profile. Front foot flat with the knee bent about 90 degrees and stacked over the ankle. Back knee down on the mat behind the hips, back shin and top of the back foot flat on the mat. Hips sink forward and down to open the front of the back hip. Torso upright, arms reaching straight overhead with palms facing each other, shoulders relaxed, gaze forward."
+  },
+  "pigeon": {
+    "view": [0.7, 0.25, 1],
+    "description": "Pigeon pose (Eka Pada Rajakapotasana prep), right leg forward, seen from the front at a three-quarter angle. Right shin angled across the front of the mat with the right knee toward the right wrist and the right foot toward the left hip, outer right leg resting on the mat. Left leg extended straight back, kneecap and top of the left foot on the mat. Hips square and level, settling toward the mat. Torso upright, fingertips on the mat beside the hips, chest open, gaze forward."
+  },
+  "supine-twist": {
+    "view": [0.4, 1, 0.6],
+    "description": "Supine twist (Supta Matsyendrasana), seen from above at an angle. Lying on the back. Both knees bent about 90 degrees, stacked, and dropped together to the right side so they rest on the mat. Both shoulder blades stay on the mat, arms extended out to the sides in a T with palms down. Head turned gently to the left, away from the knees. Relaxed, long spine."
+  },
+  "bridge": {
+    "view": [1, 0.08, 0],
+    "description": "Bridge pose (Setu Bandha Sarvangasana), seen in profile. Lying on the back with the back of the head and both shoulders on the mat. Knees bent and pointing up, feet flat on the mat hip width apart, heels close to the hips, shins vertical. Hips lifted so the body makes a straight slope from the knees down to the shoulders. Arms long on the mat beside the body, palms down, reaching toward the heels. Neck long, chin slightly toward the chest, gaze straight up."
+  },
+  "downward-dog": {
+    "view": [1, 0.08, 0],
+    "description": "Downward-facing dog (Adho Mukha Svanasana), seen in profile. The body forms an inverted V. Hands shoulder width apart, palms flat and fingers spread forward. Arms straight, upper arms by the ears. Hips lifted high and back. Legs long with a soft bend allowed, heels reaching toward the mat, feet hip width apart. Spine long, head relaxed between the arms, gaze toward the feet."
+  },
+  "cobra": {
+    "view": [1, 0.08, 0],
+    "description": "Low cobra (Bhujangasana), seen in profile. Lying face down, legs long behind, tops of the feet and the front of the hips on the mat. Hands under the shoulders, elbows bent and hugging the ribs. Chest lifted a little off the mat with the lower ribs still down, shoulders drawn back and away from the ears, back of the neck long, gaze forward and slightly down."
+  },
+  "seated-forward-fold": {
+    "view": [1, 0.15, 0],
+    "description": "Seated forward fold (Paschimottanasana), seen in profile. Sitting on the mat with both legs straight forward and together, toes pointing up, knees allowed a soft bend. Folding forward from the hips with a long spine, torso reaching over the thighs. Hands resting on the shins or holding the feet. Shoulders relaxed, head in line with the spine."
+  },
+  "savasana": {
+    "view": [1, 0.45, 0.2],
+    "description": "Corpse pose (Savasana), seen from the side and a little above. Lying flat on the back, legs long and slightly apart with the feet falling open. Arms resting on the mat a little away from the body, palms facing up. Shoulders soft, eyes closed, face calm, whole body relaxed."
+  }
+}

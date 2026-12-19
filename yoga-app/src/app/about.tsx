@@ -14,7 +14,7 @@ export default function About() {
       <Eyebrow>About</Eyebrow>
       <Text variant="title">Credits</Text>
       <Text variant="body" style={{ marginTop: space[3] }}>
-        A personal yoga practice app. The instructors shown now are placeholder characters until custom instructors are designed.
+        A personal yoga practice app. Each instructor is illustrated pose by pose. Until the final illustrations are made, the poses are shown as plain sketches.
       </Text>
 
       <Divider ornate />
@@ -24,7 +24,7 @@ export default function About() {
           <Plate key={inst.id}>
             <Text variant="heading">{inst.name}</Text>
             <Text variant="bodySm" tone="muted" style={{ marginTop: space[1] }}>
-              {inst.credit ?? 'Sample model by pixiv Inc., from the VRM Consortium samples.'}
+              {inst.credit ?? 'Original illustrations.'}
             </Text>
             {inst.licenseUrl && (
               <Text variant="caption" tone="primary" style={{ marginTop: space[2] }} onPress={() => Linking.openURL(inst.licenseUrl!)}>
@@ -36,7 +36,7 @@ export default function About() {
       </View>
 
       <Text variant="bodySm" tone="muted" style={{ marginTop: space[8] }}>
-        Built with Expo, React Native, three.js, three-vrm and react-three-fiber. Fonts: Cinzel, EB Garamond and Josefin Sans (SIL Open Font License).
+        Built with Expo and React Native. Fonts: Cinzel, EB Garamond and Josefin Sans (SIL Open Font License).
       </Text>
     </Screen>
   );

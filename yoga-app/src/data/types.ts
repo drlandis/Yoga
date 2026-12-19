@@ -128,14 +128,20 @@ export interface Instructor {
   id: string;
   name: string;
   gender: InstructorGender;
-  /** Key into the local model asset map now; a storage path once models live in Supabase Storage. */
-  modelKey: string;
+  /** Folder of pose illustrations: assets/illustrations/<set>/ now, a storage path once they live in Supabase Storage. */
+  illustrationSet: string;
+  /** What the instructor wears in every illustration (also part of the image prompt). */
+  outfit?: string;
   /** Default voice for spoken cues (later phase). */
   voiceId?: string;
-  /** Credit line required by the model's license, shown in the app. */
+  /** Credit line required by an asset license, shown in the app. */
   credit?: string;
   licenseUrl?: string;
-  /** Mesh names to hide (for example accessories that do not suit yoga). */
+  /** Authoring only: the 3D model the placeholder silhouettes are drawn from. */
+  silhouetteGuide?: { model: string; hide?: string[] };
+  /** Legacy 3D stage (src/three): key into the VRM model asset map. */
+  modelKey?: string;
+  /** Legacy 3D stage: mesh names to hide. */
   hiddenMeshes?: string[];
 }
 
