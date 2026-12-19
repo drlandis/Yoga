@@ -136,11 +136,13 @@ const SPECS = {
     return b;
   },
   bridge: () => {
-    const b = { hips: [-140, 0, 0], spine: [0, 0, 0], chest: [6, 0, 0], upperChest: [10, 0, 0], neck: [22, 0, 0] };
-    solveLeg(b, 'left', { thigh: [0.04, 0.08, 1], shin: [0, -1, -0.15], toes: [0, -0.05, 1] });
-    solveLeg(b, 'right', { thigh: [-0.04, 0.08, 1], shin: [0, -1, -0.15], toes: [0, -0.05, 1] });
-    solveArm(b, 'left', { upper: [0.14, -0.2, 1], palm: [0, -1, 0] });
-    solveArm(b, 'right', { upper: [-0.14, -0.2, 1], palm: [0, -1, 0] });
+    // Lying on the back, shoulders and head down, hips lifted so the torso slopes about 30 degrees.
+    // Knees over the ankles, feet flat near the hips, arms long on the mat toward the heels.
+    const b = { hips: [-120, 0, 0], spine: [0, 0, 0], chest: [4, 0, 0], upperChest: [10, 0, 0], neck: [14, 0, 0], head: [4, 0, 0] };
+    solveLeg(b, 'left', { thigh: [0.05, 0.42, 1], shin: [0, -1, -0.2], toes: [0, -0.05, 1] });
+    solveLeg(b, 'right', { thigh: [-0.05, 0.42, 1], shin: [0, -1, -0.2], toes: [0, -0.05, 1] });
+    solveArm(b, 'left', { upper: [0.16, -0.1, 1], palm: [0, -1, 0] });
+    solveArm(b, 'right', { upper: [-0.16, -0.1, 1], palm: [0, -1, 0] });
     return b;
   },
   'downward-dog': () => {

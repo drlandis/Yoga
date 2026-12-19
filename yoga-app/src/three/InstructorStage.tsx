@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Platform, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Canvas, useFrame } from '@react-three/fiber/native';
 import Svg, { Path } from 'react-native-svg';
 import { Vector3, type PerspectiveCamera } from 'three';
@@ -25,6 +25,19 @@ export function InstructorStage({ instructor, pose, side, style }: Props) {
   const [vrm, setVrm] = useState<VRM | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const veil = useRef(new Animated.Value(0)).current;
+
+  /** Fades the stage out, runs swap (the new pose, placed at once), then fades back in. */
+  const fadeThrough = useCallback(
+    (swap: () => void) => {
+      const useNativeDriver = Platform.OS !== 'web';
+      Animated.timing(veil, { toValue: 1, duration: 300, useNativeDriver }).start(() => {
+        swap();
+        Animated.timing(veil, { toValue: 0, duration: 450, delay: 80, useNativeDriver }).start();
+      });
+    },
+    [veil],
+  );
 
   useEffect(() => {
     let alive = true;
@@ -59,8 +72,13 @@ export function InstructorStage({ instructor, pose, side, style }: Props) {
           <planeGeometry args={[0.66, 1.9]} />
           <meshStandardMaterial color={colors.stageMat} roughness={0.9} />
         </mesh>
-        {vrm && <Character vrm={vrm} pose={pose} side={side} />}
+        {vrm && <Character vrm={vrm} pose={pose} side={side} fadeThrough={fadeThrough} />}
       </Canvas>
+
+      <Animated.View
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceSunken, opacity: veil }]}
+      />
 
       {size.w > 0 && <ArchFrame width={size.w} height={size.h} fill={colors.surface} stroke={colors.metal} />}
 
@@ -84,26 +102,58 @@ export function InstructorStage({ instructor, pose, side, style }: Props) {
   );
 }
 
-function Character({ vrm, pose, side }: { vrm: VRM; pose: Pose; side?: Side }) {
+/** Body turns larger than this (degrees at the hips) fade through instead of blending. */
+const FADE_THROUGH_DEGREES = 115;
+
+interface CharacterProps {
+  vrm: VRM;
+  pose: Pose;
+  side?: Side;
+  fadeThrough: (swap: () => void) => void;
+}
+
+function Character({ vrm, pose, side, fadeThrough }: CharacterProps) {
   const animator = useMemo(() => new PoseAnimator(vrm), [vrm]);
   const first = useRef(true);
   const snapCamera = useRef(true);
   const goal = useMemo(() => new Vector3(), []);
+  const latest = useRef({ pose, side });
+  const fading = useRef(false);
+  /** Camera preset of the pose the character is actually in (not one waiting behind a fade). */
+  const shown = useRef(pose.camera);
 
   useEffect(() => {
-    animator.setPose(pose, side, first.current);
-    first.current = false;
-  }, [animator, pose, side]);
+    latest.current = { pose, side };
+    if (first.current) {
+      first.current = false;
+      animator.setPose(pose, side, true);
+      shown.current = pose.camera;
+      return;
+    }
+    if (fading.current) return; // The fade in progress places the latest pose.
+    if (animator.reorientDegrees(pose, side) > FADE_THROUGH_DEGREES) {
+      fading.current = true;
+      fadeThrough(() => {
+        animator.setPose(latest.current.pose, latest.current.side, true);
+        shown.current = latest.current.pose.camera;
+        snapCamera.current = true;
+        fading.current = false;
+      });
+    } else {
+      animator.setPose(pose, side);
+      shown.current = pose.camera;
+    }
+  }, [animator, pose, side, fadeThrough]);
 
   useFrame((state, delta) => {
     animator.update(delta);
     const camera = state.camera as PerspectiveCamera;
     if (snapCamera.current) {
-      camera.position.copy(cameraGoal(pose.camera, animator, camera.aspect, goal));
+      camera.position.copy(cameraGoal(shown.current, animator, camera.aspect, goal));
       camera.lookAt(animator.focus);
       snapCamera.current = false;
     } else {
-      stepCamera(camera, pose.camera, animator, delta, goal);
+      stepCamera(camera, shown.current, animator, delta, goal);
     }
   });
 

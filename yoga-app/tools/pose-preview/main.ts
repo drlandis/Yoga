@@ -65,6 +65,11 @@ const loader = new GLTFLoader();
 loader.register((parser) => new VRMLoaderPlugin(parser));
 loader.load(`../../assets/models/${modelName}.vrm`, (gltf) => {
   const vrm = gltf.userData.vrm as VRM;
+  if (params.get('utils') === '1') {
+    // The same clean-up the app runs after loading (src/three/loadVrm.ts).
+    VRMUtils.removeUnnecessaryVertices(gltf.scene);
+    VRMUtils.combineSkeletons(gltf.scene);
+  }
   VRMUtils.rotateVRM0(vrm);
   const hide = new Set((params.get('hide') ?? '').split(',').filter(Boolean));
   vrm.scene.traverse((o) => {

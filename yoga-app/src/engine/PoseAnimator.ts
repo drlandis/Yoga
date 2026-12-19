@@ -71,6 +71,7 @@ export class PoseAnimator {
 
   private readonly groundOffset = new Vector3();
   private grounded = false;
+  private resetSprings = false;
   /** Smoothed center of the body on the mat, for the camera to look at. */
   readonly focus = new Vector3(0, 0.9, 0);
   /** Smoothed horizontal span of the body (meters), for the camera to frame. */
@@ -103,7 +104,22 @@ export class PoseAnimator {
     this.cycleTarget = pose.cycle ? this.toModelSpace(resolvePoseBones(pose, side, true)) : null;
     this.elapsedInPose = 0;
     this.transitionProgress = immediate ? 1 : 0;
-    if (immediate) this.grounded = false;
+    if (immediate) {
+      this.grounded = false;
+      this.resetSprings = true;
+    }
+  }
+
+  /**
+   * How far (degrees) the whole body would turn to reach this pose, measured at the hips.
+   * Large turns (lying face down to lying face up, standing to lying) look contorted when
+   * every bone blends at once, so the stage fades through them instead.
+   */
+  reorientDegrees(pose: Pose, side?: Side): number {
+    const node = this.vrm.humanoid.getNormalizedBoneNode('hips');
+    if (!node) return 0;
+    const target = this.toModelSpace(resolvePoseBones(pose, side, false)).hips;
+    return (node.quaternion.angleTo(target) * 180) / Math.PI;
   }
 
   update(delta: number): void {
@@ -121,6 +137,12 @@ export class PoseAnimator {
     this.vrm.humanoid.update();
     this.vrm.scene.updateMatrixWorld(true);
     this.applyGrounding(dt);
+    if (this.resetSprings) {
+      // A pose placed at once: settle hair and clothing physics there, instead of letting it whip.
+      this.vrm.scene.updateMatrixWorld(true);
+      this.vrm.springBoneManager?.reset();
+      this.resetSprings = false;
+    }
 
     this.vrm.update(dt);
   }
